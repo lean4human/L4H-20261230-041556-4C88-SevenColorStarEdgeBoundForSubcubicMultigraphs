@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "graph",
+      "id": "graph",
+      "lean_fragment": "(∀ e, a e ≠ b e)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(sub)cubic",
+      "id": "degree",
+      "lean_fragment": "(Finset.univ.filter (fun e => a e = v ∨ b e = v)).card ≤ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\chi_s'(G)",
+      "id": "index",
+      "lean_fragment": "starEdge a b c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\le 7",
+      "id": "palette",
+      "lean_fragment": "∃ c : E → Fin 7",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-30f71db3f04c6219baae169f716997e3a9bec907",
+  "reading": {
+    "en": {
+      "contribution": "This gives the upper end of the interval from six to seven for the optimal uniform bound.",
+      "credit": "Dvořák, Mohar and Šámal prove the seven-color bound in Theorem 5.1 despite the question mark in the Garden. The coloring convention follows the independent definition by @datdzrgb with a larger palette.",
+      "motivation": "How close is the known universal upper bound to six?",
+      "statement": "Every finite loopless multigraph of maximum degree at most three admits a proper edge coloring with at most seven colors in which every four-edge path and every four-cycle uses at least three colors.",
+      "title": "Seven colors suffice for star edge coloring of subcubic multigraphs"
+    },
+    "zh": {
+      "contribution": "这给出最优一致上界所在区间的上端点七。",
+      "credit": "原帖句末虽有问号，Dvořák、Mohar 和 Šámal 已在定理 5.1 中证明七色上界。着色约定参照 @datdzrgb 的独立定义，并扩大了可用颜色集合。",
+      "motivation": "已知的一般上界与六色目标相差多少？",
+      "statement": "每个最大度至多为三的有限无自环多重图都能用至多七种颜色正常地给边着色，使每条四边路径和每个四边形都至少用到三种颜色。",
+      "title": "最大度至多为三的多重图的星边色数至多为七"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-041556-4C88-SevenColorStarEdgeBoundForSubcubicMultigraphs",
+  "review_scope": {
+    "boundary_cases": "The empty edge set is allowed. A path or cycle test with no such configuration is vacuous. Parallel edges are distinct.",
+    "correspondence": {
+      "conclusion": "There is a star edge coloring with a palette of size seven. Unused colors are allowed.",
+      "correspondence": "The vertex types and edge types are finite. Distinct edge labels can have identical endpoints. Counting incident labels preserves multiplicity.",
+      "definitions": "Each edge has two endpoints, and distinct incident edges must have different colors. In a proper coloring two colors on four consecutive edges must alternate. The two injective vertex sequences represent a path and a cycle separately.",
+      "hypotheses": "All finite loopless multigraphs of maximum degree at most three.",
+      "reviewer": "site-review-hJBFIVjY-R21kkl59AGsOnyuF-tEY5DgKXJ2boCOD1M",
+      "scope": "All finite loopless multigraphs of maximum degree at most three.",
+      "source_statement": "Every finite loopless multigraph of maximum degree at most three admits a proper edge coloring with at most seven colors in which every four-edge path and every four-cycle uses at least three colors."
+    },
+    "dependencies": "Finite types, endpoint maps, cyclic arithmetic on Fin 4 and injective vertex lists.",
+    "domains": "All finite loopless multigraphs of maximum degree at most three.",
+    "nonvacuity": "A simple four-cycle meets the graph conditions and exercises the cycle constraint.",
+    "preparer": "site-publication-30f71db3f04c6219baae169f716997e3a9bec907",
+    "reviewer": "site-review-hJBFIVjY-R21kkl59AGsOnyuF-tEY5DgKXJ2boCOD1M",
+    "source_sha256": "e8a621cb7becd9087f619923398d1c72b1b87542b3019a6e882c0bc5a33d159b",
+    "target_digest": "d6c4866fbd252004e269b49c2a7aa6627866bc5df19dc63cecf7ded698316ff9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zdeněk Dvořák",
+      "Bojan Mohar",
+      "Robert Šámal"
+    ],
+    "locator": "Open Problem Garden 37271, discussion paragraph 2, first sentence, seven colors",
+    "path": "README.md",
+    "prior_credit": "Dvořák, Mohar and Šámal prove the seven-color bound in Theorem 5.1 despite the question mark in the Garden. The coloring convention follows the independent definition by @datdzrgb with a larger palette.",
+    "revision": "30f71db3f04c6219baae169f716997e3a9bec907",
+    "sha256": "e8a621cb7becd9087f619923398d1c72b1b87542b3019a6e882c0bc5a33d159b"
+  },
+  "source_digest": "e8a621cb7becd9087f619923398d1c72b1b87542b3019a6e882c0bc5a33d159b",
+  "sources": {
+    "README.md": {
+      "sha256": "e8a621cb7becd9087f619923398d1c72b1b87542b3019a6e882c0bc5a33d159b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Card\n\ndef starLink {V E : Type} (a b : E → V) (e : E) (u v : V) : Prop :=\n  (a e = u ∧ b e = v) ∨ (a e = v ∧ b e = u)\n\ndef starMeet {V E : Type} (a b : E → V) (e f : E) : Prop :=\n  e ≠ f ∧ (a e = a f ∨ a e = b f ∨ b e = a f ∨ b e = b f)\n\ndef starEdge {V E : Type} (a b : E → V) {q : ℕ} (c : E → Fin q) : Prop :=\n  (∀ e f, starMeet a b e f → c e ≠ c f) ∧\n  (∀ (v : Fin 5 → V) (e : Fin 4 → E), Function.Injective v →\n    (∀ i, starLink a b (e i) (v i.castSucc) (v i.succ)) →\n    ¬ (c (e 0) = c (e 2) ∧ c (e 1) = c (e 3))) ∧\n  (∀ (v : Fin 4 → V) (e : Fin 4 → E), Function.Injective v →\n    (∀ i, starLink a b (e i) (v i) (v (i + 1))) →\n    ¬ (c (e 0) = c (e 2) ∧ c (e 1) = c (e 3)))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V E : Type) [Fintype V] [Fintype E] [DecidableEq V] (a b : E → V),\n    (∀ e, a e ≠ b e) →\n    (∀ v, (Finset.univ.filter (fun e => a e = v ∨ b e = v)).card ≤ 3) →\n    ∃ c : E → Fin 7, starEdge a b c\n",
+    "state": "preparing",
+    "target_digest": "d6c4866fbd252004e269b49c2a7aa6627866bc5df19dc63cecf7ded698316ff9"
+  },
+  "target_id": "proposition"
+}
