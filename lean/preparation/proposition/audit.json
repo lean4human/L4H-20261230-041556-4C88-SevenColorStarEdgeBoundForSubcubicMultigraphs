@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty edge type gives an empty coloring. Distinct edge labels with the same two endpoints are allowed.",
+      "clause": "graph",
+      "conclusion": "Each eligible loopless input must admit a proper star coloring using a palette of 7.",
+      "definitions": "Each element of the edge type is one labeled edge and either orientation of its endpoints gives the same incidence.",
+      "dependencies": "Only the finite types, endpoint maps, and decidable equality of vertices are used to state the graph input.",
+      "hypotheses": "Every pair of endpoints of one edge is distinct. The degree bound is given as a separate hypothesis.",
+      "nonvacuity": "Three parallel edges on two vertices meet the degree and loop restrictions and require three different colors.",
+      "quantifiers": "The proposition quantifies over every finite vertex type and finite edge type and both endpoint maps.",
+      "scope_and_credit": "Theorem 5.1 part a in the revised preprint is interpreted in the multigraph convention used in the treatment of parallel edges in Section 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex gives count zero, three parallel edges give count three, and four give count four.",
+      "clause": "degree",
+      "conclusion": "The permitted degree is at most three, with each parallel member counted once.",
+      "definitions": "The finite filter selects an edge label if either endpoint equals the given vertex.",
+      "dependencies": "The incidence count uses the entire finite edge type and no quotient that could identify parallel labels.",
+      "hypotheses": "Looplessness is checked separately. Vertex equality is decidable for evaluating this filter.",
+      "nonvacuity": "A three-edge star and a triple parallel pair pass the bound while a four-edge star fails it.",
+      "quantifiers": "The cardinality bound is required at every vertex, including isolated vertices.",
+      "scope_and_credit": "Theorem 5.1 part a in the revised preprint uses subcubic graphs, and the published proof addresses parallel edges explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two alternating colors fail on both the four-edge path and the square. Replacing the last color by a third passes both controls.",
+      "clause": "index",
+      "conclusion": "Properness forces a two-color configuration to alternate, so forbidding equal opposite pairs enforces at least three colors.",
+      "definitions": "A path uses five distinct vertices. A cycle uses four distinct vertices and the last index wraps to the first.",
+      "dependencies": "Incidence supplies properness, and successor on the finite cycle index supplies the closing link.",
+      "hypotheses": "Endpoint links and vertex injectivity select exactly the four-edge configurations from the printed definition.",
+      "nonvacuity": "Both test graphs have maximum degree two, hence the path and cycle guards apply to actual permitted inputs.",
+      "quantifiers": "Properness applies to every two edge labels. The next two clauses quantify separately over all ordered valid paths and cycles.",
+      "scope_and_credit": "The Garden opening and Dvorak, Mohar and Samal definition are preserved. The cited nine Lean lines supply the definition used for comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph with one edge can use one label and the empty graph uses zero labels from the same palette.",
+      "clause": "palette",
+      "conclusion": "A star coloring from the given palette is equivalent to using at most 7 colors because distinct used labels can be renamed.",
+      "definitions": "The codomain is the finite set of 7 labels. A function to this set need not use every label.",
+      "dependencies": "Renaming labels injectively keeps incidence inequalities and the equalities tested by paths and cycles.",
+      "hypotheses": "The degree and loop hypotheses constrain the graph, with no condition that all available colors occur.",
+      "nonvacuity": "The complete bipartite example in the discussion needs six labels, so the quantifier concerns a genuine uniform coloring bound.",
+      "quantifiers": "A coloring is existentially chosen after the input and both graph hypotheses are fixed.",
+      "scope_and_credit": "The numerical claim comes from Theorem 5.1 part a in the revised preprint. The result includes multigraphs under the source convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "79f5e561d5fb134f211dac74978c2238b193e71da57142400b5b03cf51580599",
+  "repository": "lean4human/L4H-20261230-041556-4C88-SevenColorStarEdgeBoundForSubcubicMultigraphs",
+  "reviewer_operation": "site-review-hJBFIVjY-R21kkl59AGsOnyuF-tEY5DgKXJ2boCOD1M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The quantifiers cover every finite loopless multigraph, allowing distinct labels for parallel edges. The incident-label count implements the source degree bound. Properness and the two separate forbidden patterns give the whole coloring predicate, and the palette of 7 supplies the exact uniform bound.",
+  "source_digest": "e8a621cb7becd9087f619923398d1c72b1b87542b3019a6e882c0bc5a33d159b",
+  "target_id": "proposition"
+}
