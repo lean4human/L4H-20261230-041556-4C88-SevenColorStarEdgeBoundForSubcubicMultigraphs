@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261230-041556-4C88-SevenColorStarEdgeBoundForSubcubicMultigraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "d6c4866fbd252004e269b49c2a7aa6627866bc5df19dc63cecf7ded698316ff9",
+      "source": {
+        "revision": "30f71db3f04c6219baae169f716997e3a9bec907",
+        "path": "README.md",
+        "sha256": "e8a621cb7becd9087f619923398d1c72b1b87542b3019a6e882c0bc5a33d159b",
+        "authors": [
+          "Zdeněk Dvořák",
+          "Bojan Mohar",
+          "Robert Šámal"
+        ],
+        "locator": "Open Problem Garden 37271, discussion paragraph 2, first sentence, seven colors",
+        "prior_credit": "Dvořák, Mohar and Šámal prove the seven-color bound in Theorem 5.1 despite the question mark in the Garden. The coloring convention follows the independent definition by @datdzrgb with a larger palette."
+      },
+      "reading": {
+        "en": {
+          "statement": "Every finite loopless multigraph of maximum degree at most three admits a proper edge coloring with at most seven colors in which every four-edge path and every four-cycle uses at least three colors.",
+          "title": "Seven colors suffice for star edge coloring of subcubic multigraphs",
+          "value": "This gives the upper end of the interval from six to seven for the optimal uniform bound."
+        },
+        "zh": {
+          "statement": "每个最大度至多为三的有限无自环多重图都能用至多七种颜色正常地给边着色，使每条四边路径和每个四边形都至少用到三种颜色。",
+          "title": "最大度至多为三的多重图的星边色数至多为七",
+          "value": "这给出最优一致上界所在区间的上端点七。"
+        }
+      }
+    }
+  }
 }
